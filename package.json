@@ -1,0 +1,23 @@
+{
+  "name": "butterfly-wing-color-simulation",
+  "version": "1.0.0",
+  "description": "蝴蝶翅膀结构色模拟全栈应用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.5",
+    "cors": "^2.8.6",
+    "express": "^4.22.2",
+    "sqlite3": "^5.1.7"
+  },
+  "keywords": [
+    "butterfly",
+    "structural-color",
+    "simulation"
+  ],
+  "author": "",
+  "license": "MIT"
+}

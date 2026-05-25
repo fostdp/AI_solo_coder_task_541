@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蝴蝶翅膀结构色模拟</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦋 蝴蝶翅膀结构色模拟</h1>
+            <p>调节翅鳞片参数，观察结构色虹彩效果</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="section">
+                    <h3>翅脉模板选择</h3>
+                    <select id="templateSelect">
+                        <option value="morpho">闪蝶 (Morpho)</option>
+                        <option value="monarch">帝王蝶 (Monarch)</option>
+                        <option value="swallowtail">凤蝶 (Swallowtail)</option>
+                        <option value="bluebottle">青凤蝶 (Bluebottle)</option>
+                    </select>
+                </div>
+
+                <div class="section">
+                    <h3>参数调节</h3>
+                    <div class="slider-group">
+                        <label>层间距 (nm): <span id="spacingValue">200</span></label>
+                        <input type="range" id="layerSpacing" min="100" max="500" value="200" step="1">
+                    </div>
+                    <div class="slider-group">
+                        <label>折射率: <span id="refractiveValue">1.55</span></label>
+                        <input type="range" id="refractiveIndex" min="1.3" max="2.0" value="1.55" step="0.01">
+                    </div>
+                    <div class="slider-group">
+                        <label>层数: <span id="layersValue">6</span></label>
+                        <input type="range" id="layersCount" min="1" max="15" value="6" step="1">
+                    </div>
+                    <div class="slider-group">
+                        <label>观察角度 (°): <span id="angleValue">0</span></label>
+                        <input type="range" id="observationAngle" min="0" max="80" value="0" step="1">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>光谱预览</h3>
+                    <canvas id="spectrumCanvas" width="280" height="100"></canvas>
+                    <div id="colorPreview" class="color-preview"></div>
+                    <p id="colorHex">颜色: #000000</p>
+                </div>
+
+                <div class="section">
+                    <h3>操作</h3>
+                    <button id="saveParams" class="btn btn-primary">保存参数</button>
+                    <button id="saveScreenshot" class="btn btn-secondary">保存截图</button>
+                    <button id="loadHistory" class="btn btn-tertiary">历史记录</button>
+                </div>
+            </div>
+
+            <div class="render-panel">
+                <canvas id="wingCanvas" width="600" height="500"></canvas>
+                <div class="angle-indicator">
+                    <label>鼠标拖动改变观察角度</label>
+                    <div class="angle-display">
+                        <span id="currentAngle">0°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="historyModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>历史参数记录</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/colorModel.js"></script>
+    <script src="js/pngICC.js"></script>
+    <script src="js/wingTemplates.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
